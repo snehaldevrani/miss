@@ -2,7 +2,7 @@ const EventEmitter = require("events");
 class PacketService extends EventEmitter {
   findPath(devices, links, source, destination) {
     const ids = new Set(devices.map(d => d.id));
-    if (!ids.has(source) || !ids.has(destination)) throw new Error("Source or destination device does not exist.");
+    if (!ids.has(source) || !ids.has(destination)) return null;
     const queue = [[source]], visited = new Set([source]);
     while (queue.length) {
       const path = queue.shift(), current = path[path.length - 1];
